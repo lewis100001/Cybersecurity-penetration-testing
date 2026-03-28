@@ -119,6 +119,17 @@ button:hover {
   justify-content: space-between;
   gap: 0.8rem;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.controls {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.controls input[type="search"] {
+  min-width: 180px;
 }
 
 .hint {
@@ -199,4 +210,15 @@ footer {
   text-align: center;
   color: var(--muted);
   padding: 1rem;
+}
+
+@media (max-width: 560px) {
+  .controls {
+    width: 100%;
+  }
+
+  .controls input[type="search"] {
+    flex: 1;
+    min-width: 0;
+  }
 }

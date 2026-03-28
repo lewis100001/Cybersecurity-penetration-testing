@@ -1,12 +1,17 @@
 const form = document.getElementById('project-form');
 const projectList = document.getElementById('project-list');
 const clearAllButton = document.getElementById('clear-all');
+const searchInput = document.getElementById('search');
 
 const STORAGE_KEY = 'cybersecurity-projects';
 
 function loadProjects() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : [];
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
 }
 
 function saveProjects(projects) {
@@ -17,30 +22,74 @@ function getStatusClass(status) {
   return status.toLowerCase().replace(/\s+/g, '-');
 }
 
+function createProjectCard(project) {
+  const article = document.createElement('article');
+  article.className = 'project';
+
+  const header = document.createElement('div');
+  header.className = 'project-header';
+
+  const title = document.createElement('h3');
+  title.textContent = project.name;
+
+  const status = document.createElement('span');
+  status.className = `status ${getStatusClass(project.status)}`;
+  status.textContent = project.status;
+
+  header.append(title, status);
+
+  const category = document.createElement('p');
+  category.className = 'meta';
+  category.textContent = project.category;
+
+  const description = document.createElement('p');
+  description.textContent = project.description;
+
+  article.append(header, category, description);
+
+  if (project.link) {
+    const linkWrap = document.createElement('p');
+    const link = document.createElement('a');
+    link.href = project.link;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View project link';
+    linkWrap.appendChild(link);
+    article.appendChild(linkWrap);
+  }
+
+  const deleteButton = document.createElement('button');
+  deleteButton.className = 'delete';
+  deleteButton.dataset.id = project.id;
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Delete';
+
+  article.appendChild(deleteButton);
+  return article;
+}
+
 function renderProjects() {
-  const projects = loadProjects();
+  const query = searchInput.value.trim().toLowerCase();
+  const projects = loadProjects().filter((project) => {
+    const searchable = `${project.name} ${project.category} ${project.status} ${project.description}`.toLowerCase();
+    return searchable.includes(query);
+  });
+
+  projectList.replaceChildren();
 
   if (!projects.length) {
-    projectList.innerHTML = '<div class="empty">No projects yet. Add your first cybersecurity project above.</div>';
+    const empty = document.createElement('div');
+    empty.className = 'empty';
+    empty.textContent = query
+      ? 'No projects match your search.'
+      : 'No projects yet. Add your first cybersecurity project above.';
+    projectList.appendChild(empty);
     return;
   }
 
-  projectList.innerHTML = projects
-    .map(
-      (project) => `
-        <article class="project">
-          <div class="project-header">
-            <h3>${project.name}</h3>
-            <span class="status ${getStatusClass(project.status)}">${project.status}</span>
-          </div>
-          <p class="meta">${project.category}</p>
-          <p>${project.description}</p>
-          ${project.link ? `<p><a href="${project.link}" target="_blank" rel="noopener">View project link</a></p>` : ''}
-          <button class="delete" data-id="${project.id}">Delete</button>
-        </article>
-      `
-    )
-    .join('');
+  projects.forEach((project) => {
+    projectList.appendChild(createProjectCard(project));
+  });
 }
 
 form.addEventListener('submit', (event) => {
@@ -54,6 +103,10 @@ form.addEventListener('submit', (event) => {
     link: document.getElementById('link').value.trim(),
     description: document.getElementById('description').value.trim()
   };
+
+  if (!project.name || !project.category || !project.status || !project.description) {
+    return;
+  }
 
   const projects = loadProjects();
   projects.unshift(project);
@@ -82,5 +135,7 @@ clearAllButton.addEventListener('click', () => {
   saveProjects([]);
   renderProjects();
 });
+
+searchInput.addEventListener('input', renderProjects);
 
 renderProjects();

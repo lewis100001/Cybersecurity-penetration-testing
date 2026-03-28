@@ -11,9 +11,7 @@
     <div>
       <p class="badge">Portfolio</p>
       <h1>Cybersecurity Project Vault</h1>
-      <p class="tagline">
-        Track penetration testing labs, writeups, and security tooling projects in one place.
-      </p>
+      <p class="tagline">Build your cybersecurity portfolio and track your labs, tools, and writeups.</p>
     </div>
   </header>
 
@@ -24,7 +22,7 @@
         <div class="grid">
           <label>
             Project Name
-            <input type="text" id="name" required placeholder="e.g., Active Directory Lab" />
+            <input type="text" id="name" required maxlength="100" placeholder="e.g., AD Penetration Lab" />
           </label>
           <label>
             Category
@@ -35,6 +33,7 @@
               <option>Malware Analysis</option>
               <option>Web Security</option>
               <option>Cloud Security</option>
+              <option>Blue Team</option>
               <option>Other</option>
             </select>
           </label>
@@ -49,13 +48,13 @@
           </label>
           <label>
             Link (optional)
-            <input type="url" id="link" placeholder="https://github.com/your-repo" />
+            <input type="url" id="link" maxlength="300" placeholder="https://github.com/username/repo" />
           </label>
         </div>
 
         <label>
           Description
-          <textarea id="description" rows="4" required placeholder="What did you test, learn, and build?"></textarea>
+          <textarea id="description" rows="4" required maxlength="1200" placeholder="What did you build/test and what were the results?"></textarea>
         </label>
 
         <button type="submit">Save Project</button>
@@ -65,16 +64,17 @@
     <section class="card">
       <div class="list-header">
         <h2>Your Projects</h2>
-        <button id="clear-all" class="secondary">Clear All</button>
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search projects..." aria-label="Search projects" />
+          <button id="clear-all" class="secondary" type="button">Clear All</button>
+        </div>
       </div>
-      <p class="hint">Projects are saved in your browser with localStorage.</p>
-      <div id="project-list" class="project-list"></div>
+      <p class="hint">Saved privately in your browser with localStorage.</p>
+      <div id="project-list" class="project-list" aria-live="polite"></div>
     </section>
   </main>
 
-  <footer>
-    Built for cybersecurity learning and portfolio tracking.
-  </footer>
+  <footer>Built for cybersecurity learning and portfolio tracking.</footer>
 
   <script src="script.js"></script>
 </body>
