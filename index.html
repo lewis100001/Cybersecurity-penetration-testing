@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Project Vault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="badge">Portfolio</p>
+      <h1>Cybersecurity Project Vault</h1>
+      <p class="tagline">
+        Track penetration testing labs, writeups, and security tooling projects in one place.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add a Project</h2>
+      <form id="project-form">
+        <div class="grid">
+          <label>
+            Project Name
+            <input type="text" id="name" required placeholder="e.g., Active Directory Lab" />
+          </label>
+          <label>
+            Category
+            <select id="category" required>
+              <option value="">Choose one</option>
+              <option>Penetration Testing</option>
+              <option>Threat Hunting</option>
+              <option>Malware Analysis</option>
+              <option>Web Security</option>
+              <option>Cloud Security</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="status" required>
+              <option value="">Choose one</option>
+              <option>Planned</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </label>
+          <label>
+            Link (optional)
+            <input type="url" id="link" placeholder="https://github.com/your-repo" />
+          </label>
+        </div>
+
+        <label>
+          Description
+          <textarea id="description" rows="4" required placeholder="What did you test, learn, and build?"></textarea>
+        </label>
+
+        <button type="submit">Save Project</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Your Projects</h2>
+        <button id="clear-all" class="secondary">Clear All</button>
+      </div>
+      <p class="hint">Projects are saved in your browser with localStorage.</p>
+      <div id="project-list" class="project-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    Built for cybersecurity learning and portfolio tracking.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
