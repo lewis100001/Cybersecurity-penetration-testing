@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cybersecurity Project Vault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="badge">Portfolio</p>
+      <h1>Cybersecurity Project Vault</h1>
+      <p class="tagline">Build your cybersecurity portfolio and track your labs, tools, and writeups.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add a Project</h2>
+      <form id="project-form">
+        <div class="grid">
+          <label>
+            Project Name
+            <input type="text" id="name" required maxlength="100" placeholder="e.g., AD Penetration Lab" />
+          </label>
+          <label>
+            Category
+            <select id="category" required>
+              <option value="">Choose one</option>
+              <option>Penetration Testing</option>
+              <option>Threat Hunting</option>
+              <option>Malware Analysis</option>
+              <option>Web Security</option>
+              <option>Cloud Security</option>
+              <option>Blue Team</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>
+            Status
+            <select id="status" required>
+              <option value="">Choose one</option>
+              <option>Planned</option>
+              <option>In Progress</option>
+              <option>Completed</option>
+            </select>
+          </label>
+          <label>
+            Link (optional)
+            <input type="url" id="link" maxlength="300" placeholder="https://github.com/username/repo" />
+          </label>
+        </div>
+
+        <label>
+          Description
+          <textarea id="description" rows="4" required maxlength="1200" placeholder="What did you build/test and what were the results?"></textarea>
+        </label>
+
+        <button type="submit">Save Project</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-header">
+        <h2>Your Projects</h2>
+        <div class="controls">
+          <input id="search" type="search" placeholder="Search projects..." aria-label="Search projects" />
+          <button id="clear-all" class="secondary" type="button">Clear All</button>
+        </div>
+      </div>
+      <p class="hint">Saved privately in your browser with localStorage.</p>
+      <div id="project-list" class="project-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>Built for cybersecurity learning and portfolio tracking.</footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
